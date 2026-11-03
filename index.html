@@ -702,6 +702,14 @@ const COMMANDS={
      ['8080/tcp','filtered','http-proxy','—'],
      ['8443/tcp','open','https-alt','—'],
      ['27017/tcp','open','mongodb','MongoDB 7.0'],
+     ['25/tcp','filtered','smtp','—'],
+     ['80/tcp','open','http','nginx 1.25.3'],
+     ['443/tcp','open','https','nginx 1.25.3'],
+     ['3306/tcp','open','mysql','MySQL 8.0.36'],
+     ['4444/tcp','open','unknown','handler'],
+     ['8080/tcp','filtered','http-proxy','—'],
+     ['8443/tcp','open','https-alt','—'],
+     ['27017/tcp','open','mongodb','MongoDB 7.0'],
     ].forEach(([p,s,svc,v])=>{
       const cls=s==='open'?'ok':s==='filtered'?'warn':'err';
       rows.push([`${p.padEnd(12)}<span class="${cls}">${s.padEnd(9)}</span>${svc.padEnd(11)}${v}`,'']);
