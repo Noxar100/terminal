@@ -6,9 +6,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#07100f">
-<meta name="description" content="SHADOWNET — cyber operations terminal simulation.">
-<title>ShadowNet OS</title>
+<meta name="theme-color" content="#05080e">
+<meta name="description" content="KALI LINUX — cyber operations terminal simulation.">
+<title>Linux</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#050505;font-family:'Courier New',monospace}
@@ -90,7 +90,7 @@ body{display:flex;flex-direction:column}
 .sb{font-size:9px;color:#2a5a2a;padding:3px 8px;white-space:nowrap;border-right:1px solid #1a3a1a}
 .sb span{color:#00aa30}
 
-/* SHADOWNET // CYBER OPERATIONS VISUAL SYSTEM */
+/* KALI LINUX // CYBER OPERATIONS VISUAL SYSTEM */
 :root{color-scheme:dark;--bg:#060b0b;--panel:#0a1212;--panel2:#0d1918;--line:#183c36;--line2:#286d57;--green:#74ffc4;--cyan:#6ee7f5;--amber:#ffc66d;--red:#ff7180;--text:#d3e8df;--muted:#58776c}
 html,body{background:radial-gradient(ellipse at 50% -25%,rgba(18,91,69,.24),transparent 58%),var(--bg);color:var(--text)}
 body{isolation:isolate;position:relative}
@@ -122,13 +122,37 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opac
 @media(max-width:600px){#titlebar{gap:6px;padding:9px 10px}#titlebar .title{font-size:9px;letter-spacing:.7px;gap:5px}.brand-mark{width:20px;height:20px}.title-sub{display:none}.top-state{font-size:7px;letter-spacing:.4px}#ht{font-size:11px;padding:12px 10px}.qbtn{padding:7px 9px}}
 @media(prefers-reduced-motion:reduce){.qbtn{transition:none}}
 
+
+/* Kali Linux-inspired terminal: black console, Kali blue accents, hacker-green output */
+:root{color-scheme:dark;--kali-blue:#367bf5;--terminal-green:#00ff41}
+html,body{background:#000!important;background-image:none!important;color:var(--terminal-green)!important}
+body:after{display:none!important}
+#titlebar{min-height:46px;padding:9px 12px;gap:9px;background:#05080e!important;border-bottom:1px solid #1c4d9b!important;box-shadow:0 3px 18px #071a3a!important}
+#titlebar .title{color:#d9e7ff!important;font-size:10px;font-weight:700;letter-spacing:1.4px;text-shadow:0 0 12px #367bf566}
+.brand-mark{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--kali-blue);border-radius:50%;color:#fff;background:linear-gradient(145deg,#367bf5,#123b83);font-weight:900;font-size:13px;box-shadow:0 0 12px #367bf544}
+.title-sep{color:var(--kali-blue)!important}.title-sub{color:#8ba9d8!important}
+.top-state{color:#79a8f7!important}.live-dot{background:#00ff41!important;box-shadow:0 0 9px #00ff41!important}
+#ht{background:#000!important;background-image:none!important;color:#00ff41!important;font-size:12px;line-height:1.65;padding:14px clamp(10px,2vw,20px);scrollbar-color:#244b83 #000!important}
+#ht::-webkit-scrollbar{width:4px}#ht::-webkit-scrollbar-thumb{background:#244b83!important;border-radius:3px}
+.ln{min-height:1.1em;text-shadow:0 0 7px #00ff411c;overflow-wrap:anywhere}
+.dim{color:#628b6b!important}.warn{color:#ffc66d!important}.err{color:#ff5964!important}.info{color:#75aaff!important}.ok{color:#00ff41!important}.hi{color:#e8f1ff!important}.cya{color:#65a4ff!important}.mag{color:#d5a0ff!important}
+#inp-row{background:#03060b!important;border-top:1px solid #1c4d9b!important;box-shadow:0 -4px 16px #071a3a!important;padding:11px 12px;gap:9px}
+#ps1{color:#00ff41!important;font-size:12px;font-weight:700;text-shadow:0 0 8px #00ff4140}
+#inp{color:#eaffef!important;caret-color:#00ff41!important;background:transparent!important}#inp::placeholder{color:#52765a!important}
+#quickbar{display:none!important}
+#statusbar{background:#03060b!important;border-top:1px solid #17345f!important}
+.sb{color:#7891b8!important;border-right:1px solid #17345f!important;padding:5px 8px;font-size:9px}.sb span{color:#9bc0ff!important}.sb .status-secure{color:#00ff41!important}
+.dot.r{background:#ff5f56!important}.dot.y{background:#ffbd2e!important}.dot.g{background:#27c93f!important}
+#inp:focus-visible{outline:1px solid #367bf5;outline-offset:3px}
+@media(max-width:600px){#titlebar{gap:6px;padding:8px}.title-sub{display:none}#ht{font-size:11px;padding:11px 9px}.brand-mark{width:21px;height:21px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <div id="titlebar">
   <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
-  <div class="title"><span class="brand-mark">SN</span><span>SHADOWNET</span><span class="title-sep">//</span><span class="title-sub">CYBER OPERATIONS TERMINAL</span></div><div class="top-state"><span class="live-dot"></span> LOCAL SIMULATION</div>
+  <div class="title"><span class="brand-mark">K</span><span>LINUX</span><span class="title-sep">//</span><span class="title-sub">###&K TERMINAL</span></div><div class="top-state"><span class="live-dot"></span> LOCAL</div>
 </div>
 
 <div id="ht"></div>
@@ -168,12 +192,12 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opac
   <button class="qbtn" onclick="runCmd('cat passwd')">passwd</button>
   <button class="qbtn" onclick="runCmd('cat shadow')">shadow</button>
   <button class="qbtn" onclick="runCmd('clear')">clear</button>
-  <button id="virusBtn" class="qbtn virus-btn" onclick="toggleVirus()">VIRUS</button>
+  <button id="virusBtn" class="qbtn virus-btn" onclick="runCmd('virus')">VIRUS</button>
 </div>
 
 
 <div id="inp-row">
-  <span id="ps1">root@shadownet:~#</span>
+  <span id="ps1">root@kali:~#</span>
   <input id="inp" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
 </div>
 
@@ -207,44 +231,42 @@ const ip=()=>Array(4).fill(0).map(()=>rand(1,254)).join('.');
 const mac=()=>[...Array(6)].map(()=>hex(2)).join(':');
 const hash=()=>hex(64);
 
-let virusActive=false, virusTimer=null, virusLines=[], virusTick=0;
 const DEMO_IPS=['192.0.2.','198.51.100.','203.0.113.'];
-function toggleVirus(){
-  const btn=document.getElementById('virusBtn');
-  if(virusActive){
-    virusActive=false;clearInterval(virusTimer);virusTimer=null;
-    btn.textContent='☣ VIRUS: OFF';btn.classList.remove('is-on');
-    w('<span class="warn"> VIRUS switched OFF — no network activity occurred.</span>');
-    startInput();return;
-  }
-  virusActive=true;virusTick=0;virusLines=[];
-  btn.textContent='VIRUS ON';btn.classList.add('is-on');
-  w('');w('<span class="virus-panel-label">╔══ VIRUS / IP FLOOD VISUALIZER — LOCAL ONLY ══╗</span>');
-  w('<span class="warn">SIMULATION MODE: generated documentation-range IPs; no packets are sent.</span>');
-  w('<span class="dim">TIMESTAMP              SOURCE IP        NODE / MOCK DATA                       STATUS</span>');
-  for(let i=0;i<72;i++){
+function runVirus(){
+  w('');
+  w('<span class="virus-panel-label">╔══ MALWARE BEHAVIOR VISUALIZER — LOCAL DEMO ══╗</span>');
+  w('<span class="warn">SIMULATION ONLY: synthetic records from documentation IP ranges; no traffic is sent.</span>');
+  w('<span class="dim">TIME                 SOURCE IP       PROCESS / TELEMETRY                    STATE</span>');
+  startInput();
+
+  const total=150;
+  let tick=0;
+  const timer=setInterval(()=>{
+    if(tick>=total){
+      clearInterval(timer);
+      w('<span class="virus-panel-label">[COMPLETE] 150 synthetic events rendered.</span>');
+      w('');
+      return;
+    }
+    const i=tick++;
     const prefix=DEMO_IPS[i%DEMO_IPS.length];
-    const address=prefix+(10+(i*7)%240);
+    const address=prefix+(10+(i*17)%240);
     const row=document.createElement('span');
     row.className='ln virus-line';
-    row.textContent=now()+'   '+address.padEnd(16)+' NODE-'+hex(4).toUpperCase()+'   bytes='+(rand(128,65535))+'  hash='+hex(12)+'  [QUEUED]';
-    T.appendChild(row);virusLines.push(row);
-  }
-  w('<span class="virus-panel-label">[DEMO] WATCHING MOCK RECORDS — PRESS VIRUS: ON TO TURN OFF</span>');
-  T.scrollTop=T.scrollHeight;inp.disabled=false;inp.blur();startInput();
-  virusTimer=setInterval(()=>{
-    if(!virusActive)return;
-    for(let j=0;j<5 && virusTick<virusLines.length;j++,virusTick++){
-      const row=virusLines[virusTick];
-      row.classList.add('redline');
-      row.textContent=row.textContent.replace('[QUEUED]','[FLAGGED / DEMO]');
-    }
-    // Once flagged, rows stay steadily red; no flashing or blinking.
-    if(virusTick>=virusLines.length){clearInterval(virusTimer);virusTimer=null;}
+    row.textContent=now()+'  '+address.padEnd(15)+' PID '+String(rand(120,9800)).padEnd(5)+
+      ' tls/session='+hex(8)+' bytes='+String(rand(256,999999)).padEnd(7)+
+      ' sha256='+hex(12)+'  [ANALYZING]';
+    T.appendChild(row);
+    // Each row gradually changes from terminal green to alert red after appearing.
+    setTimeout(()=>{
+      if(row.isConnected){
+        row.classList.add('redline');
+        row.textContent=row.textContent.replace('[ANALYZING]','[FLAGGED / DEMO]');
+      }
+    },650+rand(0,500));
     T.scrollTop=T.scrollHeight;
-  },110);
+  },115);
 }
-
 const SESSION_NODE=ip();
 const SESSION_ID=hex(4).toUpperCase()+'-'+hex(4).toUpperCase()+'-'+hex(4).toUpperCase();
 document.getElementById('sb-node').textContent=SESSION_NODE;
@@ -275,10 +297,10 @@ function delay(lines,interval,done){
 
 const BOOT=[
   ['<span class="cya">╔════════════════════════════════════════╗</span>',''],
-  ['<span class="cya">║</span> <span class="hi">SHADOWNET OS v3.7.2 — Encrypted Shell</span> <span class="cya">║</span>',''],
+  ['<span class="cya">║</span> <span class="hi">KALI LINUX v3.7.2 — Encrypted Shell</span> <span class="cya">║</span>',''],
   ['<span class="cya">╚════════════════════════════════════════╝</span>',''],
   [' ',''],
-  [now()+' [0.000] kernel: Linux 6.8.4-shadownet','dim'],
+  [now()+' [0.000] kernel: Linux 6.8.4-kali','dim'],
   [now()+' [0.012] ACPI: RSDP enabled','dim'],
   [now()+' [0.043] entropy pool: 4096 bits (RDRAND)','dim'],
   [now()+' [0.071] modules: crypto/aes, net/tun','ok'],
@@ -301,7 +323,7 @@ const BOOT=[
   [now()+' [0.480] obfuscation: traffic morphing ACTIVE','ok'],
   [now()+' [0.521] auth: hash 0x'+hex(16)+' — VERIFIED','ok'],
   [now()+' [0.548] auth: LEVEL 4 OPERATIVE — granted','ok'],
-  [now()+' [0.000] kernel: Linux 6.8.4-shadownet','dim'],
+  [now()+' [0.000] kernel: Linux 6.8.4-kali','dim'],
   [now()+' [0.012] ACPI: RSDP enabled','dim'],
   [now()+' [0.043] entropy pool: 4096 bits (RDRAND)','dim'],
   [now()+' [0.071] modules: crypto/aes, net/tun','ok'],
@@ -324,7 +346,7 @@ const BOOT=[
   [now()+' [0.480] obfuscation: traffic morphing ACTIVE','ok'],
   [now()+' [0.521] auth: hash 0x'+hex(16)+' — VERIFIED','ok'],
   [now()+' [0.548] auth: LEVEL 4 OPERATIVE — granted','ok'],
-  [now()+' [0.000] kernel: Linux 6.8.4-shadownet','dim'],
+  [now()+' [0.000] kernel: Linux 6.8.4-kali','dim'],
   [now()+' [0.012] ACPI: RSDP enabled','dim'],
   [now()+' [0.043] entropy pool: 4096 bits (RDRAND)','dim'],
   [now()+' [0.071] modules: crypto/aes, net/tun','ok'],
@@ -353,19 +375,20 @@ const BOOT=[
   ['Clearance: <span class="warn">LEVEL 4 — OPERATIVE</span>',''],
   ['─'.repeat(42),'dim'],
   [' ',''],
-  ['Type <span class="ok">help</span> or use buttons above.',''],
+  ['Type <span class="ok">help</span> and press Enter.',''],
   [' ',''],
 ];
 
 const HELP=[
   [' ',''],
-  ['<span class="hi">══ SHADOWNET COMMANDS ══════════════════</span>',''],
+  ['<span class="hi">══ KALI LINUX COMMANDS ══════════════════</span>',''],
   [' ',''],
   ['<span class="cya">SYSTEM:</span> whoami  sysinfo  uptime  ps  top',''],
   ['         ls  env  cat passwd  cat shadow',''],
   [' ',''],
   ['<span class="cya">NETWORK:</span> ifconfig  netstat  nmap  nmap full',''],
-  ['<span class="cya">VISUAL DEMO:</span> virus  off  (type off to stop)',''],
+  ['<span class="cya">VISUAL DEMO:</span> virus',''],
+  ['<span class="cya">NETWORK REPLAY:</span> dir/s  (long cinematic IP/data stream)',''],
   ['          trace  dns  arp  monitor  wireshark',''],
   ['          ssh  dir',''],
   [' ',''],
@@ -377,23 +400,56 @@ const HELP=[
   [' ',''],
   ['<span class="cya">UTIL:</span> clear  help',''],
   [' ',''],
-  ['<span class="dim">Tip: use the quick-buttons above the keyboard</span>',''],
+  ['<span class="dim">Tip: type a command and press Enter</span>',''],
   ['─'.repeat(42),'dim'],
   [' ',''],
 ];
 
 const COMMANDS={
 
-  virus:()=>{
-    toggleVirus();
-    // Keep the command line available so `off` can stop the demo.
-    inp.disabled=false;startInput();
+  'dir/s':()=>{
+    const prefixes=['192.0.2.','198.51.100.','203.0.113.'];
+    const protocols=['TCP','TLS1.3','UDP','DNS','SSH','HTTPS'];
+    const regions=['LAB-EU','LAB-US','LAB-ASIA','LAB-EDGE'];
+    let count=0;
+    const total=220;
+    let timer=null;
+    w('');
+    w('<span class="hi">KALI // LIVE NETWORK TELEMETRY REPLAY</span>');
+    w('<span class="warn">CINEMATIC SIMULATION — reserved example IPs only; no live scanning or connections.</span>');
+    w('<span class="dim">TIMESTAMP             SOURCE IP       PROTO   REGION     PORT    BYTES      SESSION / EVENT</span>');
+    w('<span class="dim">---------------------------------------------------------------------------------------------</span>');
+    startInput();
+    timer=setInterval(()=>{
+      if(count>=total){
+        clearInterval(timer);
+        w('<span class="ok">[REPLAY COMPLETE] 220 synthetic telemetry records displayed.</span>');
+        w('<span class="dim">Tip: run dir/s again to replay the sequence.</span>');
+        return;
+      }
+      const i=count++;
+      const ip=prefixes[i%prefixes.length]+(10+(i*13)%240);
+      const proto=pick(protocols), region=pick(regions), port=pick([22,53,80,443,445,8080,8443,9001]);
+      const bytes=rand(64,999999);
+      const state=pick(['SESSION_OPEN','PACKET_META','TLS_HANDSHAKE','DNS_REPLY','ROUTE_HOP','SESSION_IDLE']);
+      const row=document.createElement('span');
+      row.className='ln';
+      row.style.color=(i%9===0)?'#75aaff':'#00ff41';
+      row.textContent=now()+'  '+ip.padEnd(15)+' '+proto.padEnd(7)+' '+region.padEnd(10)+' '+
+        String(port).padEnd(7)+' '+String(bytes).padEnd(10)+' '+state+' id='+hex(10);
+      T.appendChild(row);
+      if(i%18===17){
+        const summary=document.createElement('span');
+        summary.className='ln dim';
+        summary.textContent='[BATCH '+String(Math.floor(i/18)+1).padStart(2,'0')+'] records='+String(i+1)+'  throughput='+rand(12,980)+' KB/s  checksum='+hex(16);
+        T.appendChild(summary);
+      }
+      T.scrollTop=T.scrollHeight;
+    },105);
   },
 
-  off:()=>{
-    if(virusActive) toggleVirus();
-    else {w('<span class="dim">[SYSTEM] No active visual demo.</span>');startInput();}
-  },
+
+  virus:()=>runVirus(),
 
   whoami:()=>delay([
     [' ',''],
@@ -403,7 +459,7 @@ const COMMANDS={
     ['GID      : 0 (root)',''],
     ['Groups   : root shadow sudo adm disk netdev',''],
     ['Shell    : /bin/bash  [encrypted history]',''],
-    ['Hostname : shadownet-'+hex(6),''],
+    ['Hostname : kali-'+hex(6),''],
     ['Node IP  : '+ip(),''],
     ['Exit IP  : '+ip()+' [anonymized]',''],
     ['Clearance: <span class="warn">OPERATIVE LEVEL 4</span>',''],
@@ -418,8 +474,8 @@ const COMMANDS={
     [' ',''],
     ['<span class="hi">System Information</span>',''],
     ['─'.repeat(42),'dim'],
-    ['OS       : ShadowNet Linux 6.8.4 x86_64',''],
-    ['Kernel   : Linux 6.8.4-shadownet #1 SMP',''],
+    ['OS       : Kali Linux 6.8.4 x86_64',''],
+    ['Kernel   : Linux 6.8.4-kali #1 SMP',''],
     ['CPU      : Intel Core i9-14900K @ 5.8GHz',''],
     ['Cores    : 24 (48 threads)',''],
     ['Memory   : '+rand(18,28)+'.'+rand(1,9)+'G / 32.0G used',''],
@@ -444,7 +500,7 @@ const COMMANDS={
   ],40,startInput),
 
   uname:()=>delay([[' ',''],
-    ['Linux shadownet-'+hex(4)+' 6.8.4-shadownet #1 SMP x86_64 GNU/Linux','ok'],
+    ['Linux kali-'+hex(4)+' 6.8.4-kali #1 SMP x86_64 GNU/Linux','ok'],
     [' ',''],
   ],40,startInput),
 
@@ -1286,7 +1342,7 @@ const COMMANDS={
 
   dir:()=>{
     const rows=[[' ',''],
-      ['<span class="hi">SHADOWNET DISCOVERY CONSOLE — EXTENDED RECON</span>',''],
+      ['<span class="hi">KALI LINUX DISCOVERY CONSOLE — EXTENDED RECON</span>',''],
       ['<span class="cya">SIMULATION ONLY</span>  |  Resolver / host inventory / service fingerprint',''],
       ['Engine: asynchronous probe scheduler  |  Workers: 128  |  Timeout: 900ms','dim'],
       ['Scope A: 10.0.0.0/16  |  Scope B: 172.16.0.0/24  |  Scope C: 192.168.1.0/24','dim'],
@@ -1466,12 +1522,7 @@ inp.addEventListener('keydown',e=>{
     inp.value='';
     if(!cmd){w('');return;}
     hist.unshift(cmd);hIdx=-1;
-    w('<span class="dim">'+now()+'</span> <span class="ok">root@shadownet:~#</span> '+cmd);
-    if(virusActive && cmd!=='virus' && cmd!=='off'){
-      w('<span class="warn">[SIMULATION] Type <b>virus</b> to stop the visual demo before running another command.</span>');
-      startInput();
-      return;
-    }
+    w('<span class="dim">'+now()+'</span> <span class="ok">root@kali:~#</span> '+cmd);
     inp.disabled = true;
     if(COMMANDS[cmd]) COMMANDS[cmd]();
     else if(cmd==='help') delay(HELP,28,startInput);
